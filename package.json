@@ -1,0 +1,34 @@
+{
+  "name": "budget-bayit",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --open",
+    "build": "vite build",
+    "preview": "vite preview --open",
+    "build:single": "vite build --mode single"
+  },
+  "dependencies": {
+    "@tesseract.js-data/eng": "^1.0.0",
+    "@tesseract.js-data/heb": "^1.0.0",
+    "canvas-confetti": "^1.9.4",
+    "lucide-react": "^1.89.0",
+    "papaparse": "^5.7.1",
+    "pdfjs-dist": "^6.5.438",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "recharts": "^3.11.3",
+    "tesseract.js": "^7.0.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.2",
+    "vite-plugin-singlefile": "^2.3.4"
+  },
+  "description": "Local-first Hebrew (RTL) household budget web app for couples",
+  "license": "MIT"
+}

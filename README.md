@@ -85,8 +85,8 @@
 דרישות: [Node.js](https://nodejs.org) גרסה 20 ומעלה.
 
 ```bash
-git clone https://github.com/<your-username>/<repo-name>.git
-cd <repo-name>
+git clone https://github.com/MatanAbed/kupa-household-budget.git
+cd kupa-household-budget
 npm install
 npm run dev
 ```

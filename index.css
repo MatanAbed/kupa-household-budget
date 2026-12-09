@@ -1,0 +1,54 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Heebo", "Rubik", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+
+html, body, #root { min-height: 100%; }
+body {
+  font-family: var(--font-sans);
+  background: #F8FAFC;
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .35s ease, color .35s ease;
+}
+html.dark body { background: #0F172A; color: #e2e8f0; }
+
+.num, .money, .recharts-text, input[type="number"] { font-variant-numeric: tabular-nums; }
+
+/* מצב פרטיות */
+.privacy .money { filter: blur(7px); user-select: none; transition: filter .25s; }
+.privacy .money:hover { filter: blur(7px); }
+.privacy .recharts-cartesian-axis-tick-value,
+.privacy .recharts-tooltip-wrapper,
+.privacy .recharts-label,
+.privacy .privacy-chart-center { filter: blur(6px); }
+.money { transition: filter .25s; }
+
+/* פס התקדמות מתמלא */
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.bar-grow { transform-origin: right; animation: grow .9s cubic-bezier(.22,1,.36,1) both; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.fade-up { animation: fadeUp .45s cubic-bezier(.22,1,.36,1) both; }
+
+@keyframes pop { 0% { transform: scale(.94); opacity: 0 } 100% { transform: scale(1); opacity: 1 } }
+.pop { animation: pop .22s cubic-bezier(.22,1,.36,1) both; }
+
+.scroll-thin::-webkit-scrollbar { height: 6px; width: 6px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9px; }
+html.dark .scroll-thin::-webkit-scrollbar-thumb { background: #334155; }
+
+input[type="range"] { accent-color: #6366f1; }
+.recharts-wrapper { direction: ltr; }
+.recharts-surface:focus, .recharts-sector:focus, .recharts-wrapper *:focus { outline: none; }
+
+/* הדפסה / שמירה כ-PDF */
+@media print {
+  @page { size: A4; margin: 12mm; }
+  body { background: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .fade-up, .pop, .bar-grow { animation: none !important; }
+  .report section { break-inside: avoid; box-shadow: none !important; }
+}
+@keyframes shake { 0%,100% { transform: translateX(0) } 20%,60% { transform: translateX(-8px) } 40%,80% { transform: translateX(8px) } }

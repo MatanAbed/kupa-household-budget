@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-single/
+*.log
+.DS_Store
+.env*
+
+# קובץ הבנייה היחיד (מצורף ל-Release ולא לקוד)
+kupa-household-budget.html
